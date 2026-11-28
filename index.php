@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/config/koneksi.php';
-require_once __DIR__ . '/includes/fungsi.php';
+require_once 'includes/auth.php';   // session_start() di sini, paling awal
+require_once 'config/koneksi.php';  // sesuaikan dengan yang sudah ada di atas
 
 $keyword = trim($_GET['cari'] ?? '');
 
@@ -22,9 +22,9 @@ if ($keyword !== '') {
 
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
+include 'includes/header.php';
 ?>
 
-<?php include 'includes/header.php'; ?>
 
 <style>
 .container-katalog {
