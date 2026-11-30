@@ -1,4 +1,10 @@
 <?php
+// cek udah login blum
+if (!isset($_SESSION['user'])) {
+    header("Location: auth/login.php");
+    exit;
+}
+
 require_once 'includes/auth.php';   // session_start() di sini, paling awal
 require_once 'config/koneksi.php';  // sesuaikan dengan yang sudah ada di atas
 

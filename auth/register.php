@@ -2,45 +2,75 @@
 include '../config/koneksi.php';
 include '../includes/auth.php';
 
-$error = "";
+$nama = "";
+$email = "";
+$errors = [];
 
-if (isset($_POST['login'])) {
-    $email = $_POST['email'];
+if (isset($_POST['register'])) {
+    $nama = trim($_POST['nama']);
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
+    $konfirmasi = $_POST['konfirmasi'];
 
-    $stmt = mysqli_prepare($koneksi, "SELECT * FROM users WHERE email = ?");
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
-    $hasil = mysqli_stmt_get_result($stmt);
-    $user = mysqli_fetch_assoc($hasil);
+    if ($nama == "") {
+        $errors['nama'] = "Nama wajib diisi.";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Format email tidak valid.";
+    }
+    if (strlen($password) < 6) {
+        $errors['password'] = "Password minimal 6 karakter.";
+    }
+    if ($password !== $konfirmasi) {
+        $errors['konfirmasi'] = "Konfirmasi password tidak sama.";
+    }
 
-    if ($user && password_verify($password, $user['password'])) {
-        $_SESSION['user'] = $user;
-
-        if ($user['role'] == 'admin') {
-            header("Location: ../admin/dashboard.php");
-        } else {
-            header("Location: ../index.php");
+    // cek email sudah dipakai
+    if (!isset($errors['email'])) {
+        $cek = mysqli_prepare($koneksi, "SELECT id FROM users WHERE email = ?");
+        mysqli_stmt_bind_param($cek, "s", $email);
+        mysqli_stmt_execute($cek);
+        if (mysqli_fetch_assoc(mysqli_stmt_get_result($cek))) {
+            $errors['email'] = "Email sudah terdaftar.";
         }
+    }
+
+    if (empty($errors)) {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = mysqli_prepare($koneksi, "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, 'user')");
+        mysqli_stmt_bind_param($stmt, "sss", $nama, $email, $hash);
+        mysqli_stmt_execute($stmt);
+
+        $_SESSION['flash'] = ['success', 'Registrasi berhasil, silakan login.'];
+        header("Location: login.php");
         exit;
-    } else {
-        $error = "Email atau password salah";
     }
 }
 
 include '../includes/header.php';
 ?>
 
-<h3>Login</h3>
-
-<?php if ($error != "") { ?>
-    <div class="alert alert-danger"><?= $error ?></div>
-<?php } ?>
+<h3>Register</h3>
 
 <form method="POST" style="max-width: 400px;">
-    <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
-    <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
-    <button type="submit" name="login" class="btn btn-primary">Login</button>
+    <div class="mb-2">
+        <input type="text" name="nama" class="form-control <?= isset($errors['nama']) ? 'is-invalid' : '' ?>" placeholder="Nama lengkap" value="<?= htmlspecialchars($nama) ?>">
+        <div class="invalid-feedback"><?= $errors['nama'] ?? '' ?></div>
+    </div>
+    <div class="mb-2">
+        <input type="email" name="email" class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>" placeholder="Email" value="<?= htmlspecialchars($email) ?>">
+        <div class="invalid-feedback"><?= $errors['email'] ?? '' ?></div>
+    </div>
+    <div class="mb-2">
+        <input type="password" name="password" class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>" placeholder="Password (min. 6 karakter)">
+        <div class="invalid-feedback"><?= $errors['password'] ?? '' ?></div>
+    </div>
+    <div class="mb-2">
+        <input type="password" name="konfirmasi" class="form-control <?= isset($errors['konfirmasi']) ? 'is-invalid' : '' ?>" placeholder="Ulangi password">
+        <div class="invalid-feedback"><?= $errors['konfirmasi'] ?? '' ?></div>
+    </div>
+    <button type="submit" name="register" class="btn btn-primary">Daftar</button>
+    <a href="login.php" class="btn btn-link">Sudah punya akun?</a>
 </form>
 
 <?php include '../includes/footer.php'; ?>

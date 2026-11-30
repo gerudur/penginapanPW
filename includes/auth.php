@@ -1,14 +1,22 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-function cek_login() {
+if (!defined('BASE_URL')) {
+    define('BASE_URL', '/penginapanPW');
+}
+
+function cek_login()
+{
     if (!isset($_SESSION['user'])) {
-        header("Location: /penginapan_native/auth/login.php");
+        header("Location: " . BASE_URL . "/auth/login.php");
         exit;
     }
 }
 
-function cek_role($role) {
+function cek_role($role)
+{
     cek_login();
     if ($_SESSION['user']['role'] != $role) {
         http_response_code(403);
