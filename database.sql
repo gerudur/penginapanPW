@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS db_penginapan;
+USE db_penginapan;
+
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
@@ -32,7 +35,7 @@ CREATE TABLE bookings (
   total_price INT NOT NULL,
   status ENUM('pending','confirmed','rejected','cancelled','checked_in','checked_out') DEFAULT 'pending',
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  FOREIGN KEY (room_type_id) REFERENCES room_types(id) ON DELETE CASCADE
+  FOREIGN KEY (room_type_id) REFERENCES room_types(id) ON DELETE RESTRICT
 );
 
 INSERT INTO room_types (name, description, price_per_night, capacity, total_rooms) VALUES
