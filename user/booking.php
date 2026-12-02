@@ -124,94 +124,221 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Booking Kamar</title>
+    <title>Booking Kamar - Penginapan</title>
 
     <style>
+        /* PENGATURAN DASAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            padding: 30px;
-            margin: 0;
+            background-color: #f4f5f7;
+            color: #252525;
+            line-height: 1.6;
         }
 
+        /* PEMBUNGKUS HALAMAN */
         .container {
-            max-width: 500px;
-            margin: 40px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+            width: 90%;
+            max-width: 850px;
+            margin: 50px auto;
         }
 
-        h2 {
-            color: #243b53;
+        .back-link:hover {
+            color: #222;
+        }
+
+        /* KARTU UTAMA */
+        .booking-card {
+            background-color: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* JUDUL */
+        .page-title {
+            font-size: 27px;
+            color: #222;
+            margin-bottom: 7px;
+        }
+
+        .page-description {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* INFORMASI KAMAR */
+        .room-summary {
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.65),
+                    rgba(255, 255, 255, 0.45)
+                ),
+                url("../gambar/<?= htmlspecialchars($kamar['image'] ?? 'default.jpg') ?>");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            border-radius: 12px;
+            padding: 40px;
+            border: 1px solid #e8e8e8;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
             margin-bottom: 20px;
         }
 
-        h3 {
-            color: #2563eb;
+        .room-label {
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 5px;
         }
 
-        .harga {
+        .room-name {
+            font-size: 21px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .room-price {
             color: #16834a;
-            font-size: 18px;
+            font-size: 19px;
             font-weight: bold;
+        }
+
+        .room-capacity {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* JUDUL FORM */
+        .form-title {
+            font-size: 18px;
+            margin-bottom: 18px;
+            color: #222;
+        }
+
+        /* PESAN KESALAHAN */
+        .pesan {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 13px 15px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* FORM INPUT */
+        .form-group {
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 14px;
             font-weight: bold;
+            color: #444;
         }
 
         input {
             width: 100%;
-            padding: 11px;
-            margin-top: 7px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 13px 14px;
+            border: 1px solid #d5d5d5;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background-color: white;
         }
 
         input:focus {
             outline: none;
             border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
         }
 
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 25px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
+        /* TOMBOL BOOKING */
+        .button-wrapper {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .pesan {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-        }
-
-        .kembali {
+        .button {
             display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
+            padding: 13px 22px;
+            border-radius: 6px;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.2s;
         }
 
-        .kembali:hover {
-            text-decoration: underline;
+        .button-booking {
+            background-color: #222;
+            color: white;
+        }
+
+        .button-booking:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+            color: #5f12ca;
+        }
+
+        .button-back {
+            background-color: white;
+            color: #444;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-back:hover {
+            background-color: #f2f2f2;
+            transform: translateY(-2px);
+            color: #3e8d38;
+        }
+
+        /* INFORMASI BAWAH */
+        .booking-note {
+            color: #888;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .booking-card {
+                padding: 23px 18px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .room-summary {
+                padding: 18px;
+            }
+
+            .room-name {
+                font-size: 19px;
+            }
+
         }
     </style>
 
@@ -221,74 +348,123 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="container">
 
-    <h2>Booking Kamar</h2>
+    <div class="booking-card">
 
-    <h3>
-        <?= htmlspecialchars($kamar['name']) ?>
-    </h3>
+        <!-- JUDUL HALAMAN -->
+        <h1 class="page-title">Booking Kamar</h1>
 
-    <p class="harga">
-        Rp <?= number_format(
-            $kamar['price_per_night'],
-            0,
-            ',',
-            '.'
-        ) ?> / malam
-    </p>
+        <p class="page-description">
+            Silakan lengkapi formulir berikut untuk memesan kamar.
+        </p>
 
-    <p>
-        Kapasitas maksimal:
-        <?= (int) $kamar['capacity'] ?> orang
-    </p>
+        <!-- INFORMASI KAMAR -->
+        <div class="room-summary">
 
-    <?php if ($pesan !== ''): ?>
-        <div class="pesan">
-            <?= htmlspecialchars($pesan) ?>
+            <p class="room-label">Kamar yang dipilih</p>
+
+            <h2 class="room-name">
+                <?= htmlspecialchars($kamar['name']) ?>
+            </h2>
+
+            <p class="room-price">
+                Rp <?= number_format(
+                    $kamar['price_per_night'],
+                    0,
+                    ',',
+                    '.'
+                ) ?> / malam
+            </p>
+
+            <p class="room-capacity">
+                Kapasitas maksimal:
+                <?= (int) $kamar['capacity'] ?> orang
+            </p>
+
         </div>
-    <?php endif; ?>
 
-    <form method="POST">
+        <!-- PESAN KESALAHAN -->
+        <?php if ($pesan !== ''): ?>
 
-        <label>Tanggal Check-in</label>
+            <div class="pesan">
+                <?= htmlspecialchars($pesan) ?>
+            </div>
 
-        <input
-            type="date"
-            name="check_in"
-            min="<?= date('Y-m-d') ?>"
-            value="<?= htmlspecialchars($_POST['check_in'] ?? '') ?>"
-            required
-        >
+        <?php endif; ?>
 
-        <label>Tanggal Check-out</label>
+        <!-- FORM BOOKING -->
+        <h3 class="form-title">Informasi Pemesanan</h3>
 
-        <input
-            type="date"
-            name="check_out"
-            min="<?= date('Y-m-d', strtotime('+1 day')) ?>"
-            value="<?= htmlspecialchars($_POST['check_out'] ?? '') ?>"
-            required
-        >
+        <form method="POST">
 
-        <label>Jumlah Tamu</label>
+            <div class="form-group">
 
-        <input
-            type="number"
-            name="guests"
-            min="1"
-            max="<?= (int) $kamar['capacity'] ?>"
-            value="<?= htmlspecialchars($_POST['guests'] ?? '1') ?>"
-            required
-        >
+                <label for="check_in">Tanggal Check-in</label>
 
-        <button type="submit">
-            Konfirmasi Booking
-        </button>
+                <input
+                    type="date"
+                    id="check_in"
+                    name="check_in"
+                    min="<?= date('Y-m-d') ?>"
+                    value="<?= htmlspecialchars($_POST['check_in'] ?? '') ?>"
+                    required
+                >
 
-    </form>
+            </div>
 
-    <a class="kembali" href="../index.php">
-        ← Kembali ke katalog
-    </a>
+            <div class="form-group">
+
+                <label for="check_out">Tanggal Check-out</label>
+
+                <input
+                    type="date"
+                    id="check_out"
+                    name="check_out"
+                    min="<?= date('Y-m-d', strtotime('+1 day')) ?>"
+                    value="<?= htmlspecialchars($_POST['check_out'] ?? '') ?>"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="guests">Jumlah Tamu</label>
+
+                <input
+                    type="number"
+                    id="guests"
+                    name="guests"
+                    min="1"
+                    max="<?= (int) $kamar['capacity'] ?>"
+                    value="<?= htmlspecialchars($_POST['guests'] ?? '1') ?>"
+                    required
+                >
+
+            </div>
+
+            <div class="button-wrapper">
+
+                <button
+                    type="submit"
+                    class="button button-booking"
+                >
+                    Booking Sekarang
+                </button>
+
+            <a
+                href="../detail_kamar.php?id=<?= $room_type_id ?>"
+                class="button button-back" 
+            >
+                Kembali
+            </a>
+
+            <p class="booking-note">
+                Pastikan tanggal dan jumlah tamu sudah benar.
+            </p>
+
+        </form>
+
+    </div>
 
 </div>
 
