@@ -15,7 +15,8 @@ CREATE TABLE room_types (
   description TEXT,
   price_per_night INT NOT NULL,
   capacity INT NOT NULL,
-  total_rooms INT NOT NULL
+  total_rooms INT NOT NULL,
+  image VARCHAR(255) DEFAULT NULL
 );
 
 CREATE TABLE facilities (
@@ -38,10 +39,10 @@ CREATE TABLE bookings (
   FOREIGN KEY (room_type_id) REFERENCES room_types(id) ON DELETE RESTRICT
 );
 
-INSERT INTO room_types (name, description, price_per_night, capacity, total_rooms) VALUES
-('Standard', 'Kamar sederhana dan nyaman', 250000, 2, 5),
-('Deluxe', 'Kamar luas dengan balkon', 450000, 3, 3),
-('Suite', 'Kamar mewah dengan ruang tamu', 800000, 4, 2);
+INSERT INTO room_types (name, description, price_per_night, capacity, total_rooms, image) VALUES
+('Standard', 'Kamar sederhana dan nyaman', 250000, 2, 5, '1.jpg'),
+('Deluxe', 'Kamar luas dengan balkon', 450000, 3, 3, '2.jpg'),
+('Suite', 'Kamar mewah dengan ruang tamu', 800000, 4, 2, '3.jpg');
 
 INSERT INTO facilities (room_type_id, name) VALUES
 (1,'AC'),(1,'WiFi'),
