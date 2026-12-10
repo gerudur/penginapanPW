@@ -1,6 +1,3 @@
-// JavaScript sederhana untuk halaman login dan register
-
-// 1. Tombol Lihat / Tutup password
 var tombolLihat = document.querySelectorAll('.btn-toggle-password');
 
 tombolLihat.forEach(function (tombol) {
@@ -17,7 +14,6 @@ tombolLihat.forEach(function (tombol) {
     });
 });
 
-// 2. Cek konfirmasi password langsung saat mengetik (hanya ada di halaman register)
 var inputPassword = document.getElementById('password');
 var inputKonfirmasi = document.getElementById('konfirmasi');
 var infoKonfirmasi = document.getElementById('info-konfirmasi');

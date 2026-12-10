@@ -2,7 +2,6 @@
 include '../config/koneksi.php';
 include '../includes/auth.php';
 
-// kalau sudah login, tidak perlu login lagi
 if (isset($_SESSION['user'])) {
     header("Location: " . ($_SESSION['user']['role'] == 'admin'
         ? "../admin/dashboard.php"
@@ -24,7 +23,7 @@ if (isset($_POST['login'])) {
 
     if ($user && password_verify($password, $user['password'])) {
         session_regenerate_id(true);
-        unset($user['password']); // hash tidak perlu disimpan di session
+        unset($user['password']);
         $_SESSION['user'] = $user;
 
         if ($user['role'] == 'admin') {

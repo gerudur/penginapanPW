@@ -25,7 +25,6 @@ if (isset($_POST['register'])) {
         $errors['konfirmasi'] = "Konfirmasi password tidak sama.";
     }
 
-    // cek email sudah dipakai
     if (!isset($errors['email'])) {
         $cek = mysqli_prepare($koneksi, "SELECT id FROM users WHERE email = ?");
         mysqli_stmt_bind_param($cek, "s", $email);

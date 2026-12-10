@@ -1,3 +1,5 @@
+/* Style tambahan untuk halaman admin dan user */
+
 body {
     background-color: #f8f9fa;
 }
@@ -20,10 +22,6 @@ body {
 
 .table th {
     background-color: #212529;
-    color: #fff;
-}
-
-.navbar .nav-link:hover {
     color: #fff;
 }
 
