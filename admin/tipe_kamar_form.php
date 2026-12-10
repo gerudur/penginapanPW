@@ -2,7 +2,6 @@
 include '../config/koneksi.php';
 include_once '../includes/auth.php';
 
-// hanya admin yang boleh masuk
 if (!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'admin') {
     header("Location: ../auth/login.php");
     exit;
@@ -18,7 +17,6 @@ $kapasitas = "";
 $jumlah = "";
 $errors = [];
 
-// mode edit: ambil data lama
 if ($edit) {
     $stmt = mysqli_prepare($koneksi, "SELECT * FROM room_types WHERE id = ?");
     mysqli_stmt_bind_param($stmt, "i", $id);
@@ -38,7 +36,6 @@ if ($edit) {
     $jumlah = $lama['total_rooms'];
 }
 
-// proses simpan
 if (isset($_POST['simpan'])) {
     $nama = trim($_POST['nama']);
     $deskripsi = trim($_POST['deskripsi']);
@@ -46,7 +43,6 @@ if (isset($_POST['simpan'])) {
     $kapasitas = trim($_POST['kapasitas']);
     $jumlah = trim($_POST['jumlah']);
 
-    // validasi
     if ($nama == "") {
         $errors['nama'] = "Nama tipe kamar wajib diisi.";
     }
@@ -60,7 +56,6 @@ if (isset($_POST['simpan'])) {
         $errors['jumlah'] = "Jumlah kamar minimal 1 dan harus angka.";
     }
 
-    // kalau valid, simpan
     if (empty($errors)) {
         if ($edit) {
             $stmt = mysqli_prepare($koneksi, "UPDATE room_types SET name = ?, description = ?, price_per_night = ?, capacity = ?, total_rooms = ? WHERE id = ?");

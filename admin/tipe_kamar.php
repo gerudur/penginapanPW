@@ -2,17 +2,14 @@
 include '../config/koneksi.php';
 include_once '../includes/auth.php';
 
-// hanya admin yang boleh masuk
 if (!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'admin') {
     header("Location: ../auth/login.php");
     exit;
 }
 
-// proses hapus
 if (isset($_POST['hapus'])) {
     $id = (int) $_POST['id'];
 
-    // cek dulu, kalau sudah ada booking jangan dihapus
     $cek = mysqli_prepare($koneksi, "SELECT COUNT(*) AS jumlah FROM bookings WHERE room_type_id = ?");
     mysqli_stmt_bind_param($cek, "i", $id);
     mysqli_stmt_execute($cek);
